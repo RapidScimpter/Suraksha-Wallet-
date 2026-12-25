@@ -1,183 +1,143 @@
-# সুরক্ষা Wallet | Suraksha Wallet
+# সুরক্ষা Wallet — Suraksha Wallet
 
-### আপনার অর্থ, আপনার নিয়ন্ত্রণে।
+**আপনার অর্থ, আপনার নিয়ন্ত্রণে।**
 
-**An intelligent digital wallet with risk-aware transactions and fraud prevention support.**
+*A risk-aware digital wallet designed to promote safer financial transactions through intelligent risk assessment and human oversight.*
 
-Suraksha Wallet is a digital wallet prototype designed to improve financial safety through intelligent transaction screening, explainable risk warnings, suspicious contact reporting, and human-assisted review.
+## Overview
 
-The platform aims to make digital financial transactions safer, more transparent, and accessible through a modern, user-friendly interface.
+Suraksha Wallet is a machine learning-assisted digital wallet prototype that integrates transaction risk assessment, explainable warnings, suspicious contact reporting, and human-assisted review into a unified financial interface.
 
-> **Disclaimer:** This project operates using virtual currency and synthetic transaction histories. It does not process real financial transactions.
+The project explores how artificial intelligence and responsible interface design can enhance financial awareness, support informed decision-making, and mitigate potential transaction risks.
 
-## ✨ Key Features
+Designed with accessibility and usability in mind, Suraksha Wallet combines modern web technologies with a customer-centric approach to financial safety.
 
-- **Digital Wallet:** Manage virtual balances and perform simulated money transfers.
-- **Intelligent Risk Assessment:** Evaluate potentially suspicious transactions using machine learning models.
-- **Explainable Warnings:** Provide understandable risk alerts before completing transactions.
-- **Contact Verification:** Check and report potentially suspicious contacts.
-- **Human-Assisted Review:** Enable analysts to review flagged activities.
-- **Role-Based Access:** Separate customer and analyst dashboards.
-- **Secure Authentication Interface:** Account registration and login without publicly exposed credentials.
-- **Bilingual Interface:** Bangla branding combined with accessible English navigation.
-- **Modern UI/UX:** Consistent visual design, smooth animations, and accessibility support.
+## Key Features
 
-## 🛠️ Technology Stack
+- **Digital Wallet Management** — Virtual balance management and simulated financial transactions.
+- **Intelligent Risk Assessment** — Machine learning-assisted identification of potentially suspicious transactions.
+- **Explainable Risk Warnings** — Clear and understandable alerts to support informed financial decisions.
+- **Contact Risk Screening** — Identification and reporting of potentially suspicious contacts.
+- **Human-in-the-Loop Review** — Human oversight for flagged activities and risk assessments.
+- **Role-Based Interface** — Dedicated customer and analyst environments.
+- **Accessible User Experience** — Modern interface with keyboard accessibility, reduced-motion support, and localized branding.
 
-| Component | Technology |
-|---|---|
-| Frontend | React |
-| Backend | FastAPI |
-| Machine Learning | Scikit-learn |
-| Programming Language | Python, JavaScript |
-| Application Server | Uvicorn |
-| Testing | Pytest |
-| Data | Synthetic transaction histories |
+## System Architecture
 
-## 📁 Project Structure
+The application follows a modular architecture that separates the presentation layer, application logic, and machine learning components.
 
-```text
-Suraksha-Wallet/
-├── app/
-│   └── static/
-├── frontend/
-├── models/
-├── tests/
-├── requirements.txt
-├── RUN.md
-├── POLISH_NOTES.md
-└── README.md
+```mermaid
+flowchart TD
+    A[React Frontend] <--> B[FastAPI Backend]
+    B <--> C[Application Services]
+    C <--> D[Machine Learning Models]
+    C <--> E[Data Management]
+    C <--> F[Human Review]
 ```
 
-## 🚀 Getting Started
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, JavaScript |
+| Backend | Python, FastAPI |
+| Machine Learning | Scikit-learn |
+| Application Server | Uvicorn |
+| Testing | Pytest |
+| Data Environment | Synthetic Data |
+
+## Getting Started
 
 ### Prerequisites
 
 - Python 3.12
 - pip
-- Windows PowerShell or a compatible terminal
-
-The frontend and machine learning models are already included. Node.js and additional model training are not required for normal application startup.
+- Git
 
 ### Installation
 
-**1. Create a virtual environment**
+Clone the repository and navigate to the project directory.
+
+Create a Python virtual environment:
 
 ```powershell
 py -3.12 -m venv .venv
 ```
 
-**2. Install dependencies**
+Install the required dependencies:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-**3. Initialize the application data**
+Initialize the local demonstration environment:
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.seed
 ```
 
-**4. Start the application**
+Start the application:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-**5. Open the application**
+Access the application at:
 
-Visit [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
+**http://127.0.0.1:8000**
 
-To stop the application, press `Ctrl+C` in the terminal.
+The compiled frontend and pre-trained models are included in the release. Additional model training or frontend compilation is not required for standard startup.
 
-## 👥 User Roles
+## Machine Learning and Responsible AI
 
-### Customer
+Suraksha Wallet uses machine learning as a decision-support mechanism rather than an autonomous fraud determination system.
 
-- Create and manage an account.
-- View wallet balances.
-- Perform simulated transactions.
-- Receive transaction risk warnings.
-- Check and report suspicious contacts.
+The project emphasizes the following principles:
 
-### Analyst
+- Explainability and transparency.
+- Human oversight in risk assessment.
+- Responsible interpretation of model predictions.
+- Customer awareness and informed decision-making.
+- Separation of risk indicators from confirmed fraud outcomes.
 
-- Review flagged transactions.
-- Examine technical risk indicators.
-- Assess reported contacts.
-- Conduct human-assisted risk reviews.
+## Development and Testing
 
-## 🧠 Machine Learning and Risk Assessment
-
-Suraksha Wallet incorporates machine learning models to support transaction risk assessment and identify potentially suspicious financial activities.
-
-Rather than presenting every suspicious transaction as confirmed fraud, the system emphasizes:
-
-- Explainable risk indicators.
-- Customer awareness.
-- Informed decision-making.
-- Human oversight.
-- Responsible use of artificial intelligence.
-
-Technical model scores are restricted to staff-facing interfaces.
-
-## 🎨 Design Philosophy
-
-The interface follows a green and yellow visual identity inspired by financial trust, security, and accessibility.
-
-The application incorporates responsive visual elements, consistent SVG icons, refined typography, keyboard accessibility, and reduced-motion support.
-
-## 🧪 Development and Testing
-
-Run the automated tests:
+Execute the automated test suite:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q tests
+python -m pytest -q tests
 ```
 
-To rebuild the frontend, install Node.js and execute:
+To rebuild the frontend:
 
-```powershell
+```bash
 cd frontend
 npm ci
 npm run build
 ```
 
-The compiled frontend is generated inside `app/static/`.
+Frontend development requires Node.js and npm.
 
-Maintain the dependency versions specified in `requirements.txt` to ensure compatibility with the included machine learning models.
+## Future Development
 
-## 📚 Documentation
+Potential areas of research and development include:
 
-| File | Description |
-|---|---|
-| `RUN.md` | Application setup and developer instructions |
-| `POLISH_NOTES.md` | Interface improvements and implementation notes |
-| `requirements.txt` | Python dependencies |
+- Advanced transaction anomaly detection.
+- Graph-based financial risk analysis.
+- Improved model explainability.
+- Behavioral risk assessment.
+- Enhanced authentication mechanisms.
+- Expanded multilingual accessibility.
+- Evaluation against representative financial datasets.
 
-## 🔒 Limitations and Responsible Use
+## Disclaimer
 
-- All transactions use virtual currency.
-- Transaction histories and seeded accounts are synthetic.
-- Risk predictions do not constitute confirmed fraud verdicts.
-- Real-world fraud detection accuracy has not been established.
-- The application is a prototype and is not intended for production financial services.
+Suraksha Wallet is a research and demonstration prototype. All financial transactions are simulated using virtual currency and synthetic data.
 
-## 🔮 Future Scope
-
-Potential areas for further development include:
-
-- Real-time transaction anomaly detection.
-- Advanced fraud detection models.
-- Graph-based suspicious transaction analysis.
-- Multi-factor authentication.
-- Expanded Bangla language support.
-- Integration with authorized financial service APIs.
-- Improved model explainability and performance evaluation.
+The application does not process real payments, provide financial services, or guarantee fraud detection accuracy. It is not intended for production financial use without further validation, security assessment, and regulatory compliance.
 
 ---
 
-**সুরক্ষা Wallet — আপনার অর্থ, আপনার নিয়ন্ত্রণে।**
+**সুরক্ষা Wallet**
 
-*Building a safer, smarter, and more transparent digital financial experience.*
+*Intelligent risk assessment. Informed decisions. Safer digital finance.*
